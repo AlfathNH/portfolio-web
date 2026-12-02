@@ -28,7 +28,7 @@
     "src": "node_modules/@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-BZ2UtKn9.css",
+    "file": "assets/app-CJdN9ZlB.css",
     "name": "app",
     "names": [
       "app.css"
@@ -46,7 +46,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-CpdfFKv4.js",
+    "file": "assets/app-Bqij2ajx.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

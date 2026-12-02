@@ -281,7 +281,7 @@ export function ChatbotWidget({
                       <AvatarImage
                         src={avatarUrl}
                         alt="Alfath's AI Mascot"
-                        className="object-contain bg-background p-0.5"
+                        className="object-contain bg-muted p-1 dark:invert"
                       />
                       <AvatarFallback>AI</AvatarFallback>
                     </Avatar>
@@ -452,30 +452,27 @@ export function ChatbotWidget({
 
         {/* Floating Toggle Button */}
         <motion.div
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.96 }}
           transition={{ duration: 0.15, ease: "easeOut" }}
         >
           <Button
             type="button"
-            variant="outline"
+            variant="default"
             size="icon-lg"
             onClick={() => setOpen((prev) => !prev)}
             title={open ? "Close chat" : "Ask AI about Alfath"}
             aria-label={open ? "Close chat" : "Ask AI about Alfath"}
-            className="size-12 rounded-full shadow-md bg-background"
+            className="size-12 rounded-full shadow-lg ring-1 ring-border"
           >
             {open ? (
               <ChevronDownIcon />
             ) : (
-              <Avatar size="default">
-                <AvatarImage
-                  src={avatarUrl}
-                  alt="OwO"
-                  className="object-contain bg-background p-0.5"
-                />
-                <AvatarFallback>AI</AvatarFallback>
-              </Avatar>
+              <img
+                src={avatarUrl}
+                alt="OwO"
+                className="size-8 object-contain invert dark:invert-0"
+              />
             )}
           </Button>
         </motion.div>
