@@ -14,13 +14,6 @@ const NAV_LINKS = [
   { anchor: "contact", label: "Contact" },
 ] as const
 
-const navSpring = {
-  type: "spring",
-  stiffness: 420,
-  damping: 26,
-  mass: 0.6,
-} as const
-
 declare global {
   interface Window {
     ThemeManager?: {
@@ -107,64 +100,57 @@ export function Navbar() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <header
+      <motion.header
         ref={headerRef}
-        className="sticky top-2 sm:top-3 z-50 px-3 sm:px-6 w-full max-w-6xl mx-auto transition-all duration-300"
+        initial={{ opacity: 0, y: -6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        className="sticky top-3 z-50 px-4 sm:px-6 w-full max-w-6xl mx-auto"
       >
         <nav
           id="navbar"
           aria-label="Primary Navigation"
           className={cn(
-            "glass-pill rounded-2xl px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-4 transition-all duration-300",
-            scrolled && "shadow-md"
+            "rounded-xl border border-border bg-background/85 backdrop-blur-md px-4 sm:px-5 h-14 flex items-center justify-between gap-4 transition-shadow duration-200",
+            scrolled && "shadow-sm"
           )}
         >
           {/* Brand / Logo */}
-          <motion.a
+          <a
             href="#home"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            transition={navSpring}
-            className="group flex items-center gap-2.5 text-sm sm:text-base font-bold tracking-tight text-foreground no-underline z-50 select-none"
+            className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-foreground no-underline z-50 select-none"
           >
-            <motion.span
-              whileHover={{ rotate: -6, scale: 1.08 }}
-              transition={navSpring}
-              className="size-8 rounded-xl bg-gradient-to-br from-primary-600 via-primary-500 to-cyan-400 flex items-center justify-center text-white text-xs font-black shadow-md shadow-primary-600/30"
-            >
+            <span className="size-7 rounded-md bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">
               A
-            </motion.span>
-            <div className="flex items-center gap-1 font-extrabold">
-              <span className="text-gradient">Alfath</span>
-              <span className="brand-suffix text-foreground">NH</span>
-            </div>
-          </motion.a>
+            </span>
+            <span className="flex items-center gap-1 font-semibold">
+              <span className="brand-name text-foreground">Alfath</span>
+              <span className="brand-suffix text-muted-foreground">NH</span>
+            </span>
+          </a>
 
           {/* Desktop Nav Links */}
-          <ul className="hidden md:flex items-center gap-1 lg:gap-1.5 list-none m-0 p-0">
+          <ul className="hidden md:flex items-center gap-1 list-none m-0 p-0">
             {NAV_LINKS.map((item) => (
               <li key={item.anchor}>
-                <motion.a
+                <a
                   href={`#${item.anchor}`}
-                  whileHover={{ y: -2, scale: 1.04 }}
-                  whileTap={{ scale: 0.96 }}
-                  transition={navSpring}
-                  className="inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-medium text-muted-foreground no-underline transition-colors hover:text-accent-foreground hover:bg-accent/70"
+                  className="inline-flex items-center px-3 py-1.5 rounded-md text-sm font-medium text-muted-foreground no-underline transition-colors hover:text-foreground hover:bg-muted/70"
                 >
                   {item.label}
-                </motion.a>
+                </a>
               </li>
             ))}
           </ul>
 
           {/* Right Controls (Theme Toggle + CTA + Hamburger) */}
-          <div className="flex items-center gap-2 sm:gap-2.5 z-50">
+          <div className="flex items-center gap-2 z-50">
             {/* Contact CTA button (Desktop) */}
             <motion.div
               className="hidden lg:inline-flex"
-              whileHover={{ y: -1.5, scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              transition={navSpring}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.15, ease: "easeOut" }}
             >
               <Button
                 size="sm"
@@ -176,70 +162,55 @@ export function Navbar() {
             </motion.div>
 
             {/* Dark Mode Toggle */}
-            <motion.div
-              className="inline-flex"
-              whileHover={{ y: -1.5, scale: 1.05 }}
-              whileTap={{ scale: 0.94 }}
-              transition={navSpring}
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={handleToggleTheme}
+              title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              aria-label="Toggle theme"
             >
-              <Button
-                type="button"
-                variant="outline"
-                size="icon-lg"
-                onClick={handleToggleTheme}
-                title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-                aria-label="Toggle theme"
-                className="rounded-xl"
-              >
-                {isDark ? (
-                  <SunIcon className="text-amber-400" />
-                ) : (
-                  <MoonIcon />
-                )}
-              </Button>
-            </motion.div>
+              {isDark ? <SunIcon /> : <MoonIcon />}
+            </Button>
 
-            {/* Hamburger Button (Mobile - min 44px touch target) */}
+            {/* Hamburger Button (Mobile) */}
             <Button
               type="button"
               variant="outline"
-              size="icon-lg"
+              size="icon"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-expanded={menuOpen}
               aria-label="Toggle navigation menu"
-              className="md:hidden size-11 rounded-xl"
+              className="md:hidden"
             >
               {menuOpen ? <XIcon /> : <MenuIcon />}
             </Button>
           </div>
         </nav>
 
-        {/* Mobile Drawer Menu (Mobile-First with >= 44px tap targets) */}
+        {/* Mobile Drawer Menu */}
         <AnimatePresence>
           {menuOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -12, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.98 }}
-              transition={{ type: "spring", stiffness: 380, damping: 28 }}
-              className="md:hidden mt-2 p-4 rounded-2xl glass-pill shadow-2xl border border-border flex flex-col gap-1"
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
+              className="md:hidden mt-2 p-3 rounded-xl bg-background/95 backdrop-blur-md border border-border shadow-md flex flex-col gap-1"
             >
               {NAV_LINKS.map((item) => (
-                <motion.a
+                <a
                   key={item.anchor}
                   href={`#${item.anchor}`}
                   onClick={() => setMenuOpen(false)}
-                  whileHover={{ x: 4 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={navSpring}
-                  className="flex items-center px-4 min-h-[44px] text-base font-semibold text-foreground rounded-xl hover:bg-accent hover:text-accent-foreground transition-colors no-underline"
+                  className="flex items-center px-3 min-h-11 text-sm font-medium text-foreground rounded-md hover:bg-muted transition-colors no-underline"
                 >
                   {item.label}
-                </motion.a>
+                </a>
               ))}
               <div className="pt-2 border-t border-border mt-1">
                 <Button
-                  size="xl"
+                  size="lg"
                   className="w-full"
                   render={
                     <a
@@ -256,7 +227,7 @@ export function Navbar() {
             </motion.div>
           )}
         </AnimatePresence>
-      </header>
+      </motion.header>
     </MotionConfig>
   )
 }
