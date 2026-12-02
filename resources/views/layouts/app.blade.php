@@ -33,7 +33,8 @@
     {{-- Devicon CDN --}}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
 
-    {{-- Vite (Tailwind CSS + Alpine.js) --}}
+    {{-- Vite (Tailwind CSS + React + Motion + Alpine.js) --}}
+    @viteReactRefresh
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     {{-- Pass PHP data to JS --}}

@@ -1,4 +1,5 @@
 import Alpine from 'alpinejs';
+import { mountPortfolioSections } from './mount-sections';
 
 window.Alpine = Alpine;
 
@@ -13,6 +14,7 @@ const ThemeManager = {
     apply(dark) {
         document.documentElement.classList.toggle('dark', dark);
         localStorage.setItem('portfolio_theme', dark ? 'dark' : 'light');
+        window.dispatchEvent(new CustomEvent('portfolio-theme-change', { detail: { dark } }));
     },
     toggle() {
         const isDark = document.documentElement.classList.contains('dark');
@@ -332,6 +334,7 @@ document.addEventListener('alpine:init', () => {
 
 // ─── Initialize on DOM ready ──────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+    mountPortfolioSections();
     initScrollFade();
     initNavbar();
 
