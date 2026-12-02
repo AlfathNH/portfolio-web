@@ -37,16 +37,24 @@
     @viteReactRefresh
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    {{-- Pass PHP data to JS --}}
-    <script>
-        window.__portfolioRoles = @json(config('portfolio.roles'));
-        window.__portfolioConfig = {
-            chatbotEnabled: {{ config('portfolio.chatbot_enabled') ? 'true' : 'false' }},
-            github: '{{ config('portfolio.github') }}',
-        };
+    {{-- Pass PHP data cleanly to JS via meta tags --}}
+    <meta name="portfolio-roles" content="{{ json_encode(config('portfolio.roles')) }}">
+    <meta name="portfolio-config" content="{{ json_encode(['chatbotEnabled' => (bool) config('portfolio.chatbot_enabled'), 'github' => config('portfolio.github')]) }}">
 
-        // Theme & Easter Egg Reset: Enforce Night/Cerah on refresh & clear P5
+    {{-- Runtime Bootstrap & Theme Reset --}}
+    <script>
         (function() {
+            try {
+                const rolesMeta = document.querySelector('meta[name="portfolio-roles"]');
+                const configMeta = document.querySelector('meta[name="portfolio-config"]');
+                window.__portfolioRoles = rolesMeta ? JSON.parse(rolesMeta.getAttribute('content') || '[]') : [];
+                window.__portfolioConfig = configMeta ? JSON.parse(configMeta.getAttribute('content') || '{}') : { chatbotEnabled: true, github: '' };
+            } catch (e) {
+                window.__portfolioRoles = [];
+                window.__portfolioConfig = { chatbotEnabled: true, github: '' };
+            }
+
+            // Theme & Easter Egg Reset: Enforce Night/Cerah on refresh & clear P5
             try {
                 localStorage.removeItem('p5_theme_active');
                 localStorage.removeItem('p5_discovered');

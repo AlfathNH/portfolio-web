@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="csrf-token" content="EPnMtthnQ1SSJO55u4rqoi9e6NPhGnTwsvBapELC">
+    <meta name="csrf-token" content="jP4LwbnQqwj4HSjvydXE2pzSeceyJx4u7YrR81I4">
     <meta name="theme-color" content="#0f172a">
 
     
@@ -34,17 +34,25 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
 
     
-        <link rel="preload" as="style" href="./build/assets/app-BsiNBExo.css" /><link rel="modulepreload" as="script" href="./build/assets/app-Blct-SN-.js" /><link rel="stylesheet" href="./build/assets/app-BsiNBExo.css" /><script type="module" src="./build/assets/app-Blct-SN-.js"></script>
+        <link rel="preload" as="style" href="./build/assets/app-BMvzahiK.css" /><link rel="modulepreload" as="script" href="./build/assets/app-Blct-SN-.js" /><link rel="stylesheet" href="./build/assets/app-BMvzahiK.css" /><script type="module" src="./build/assets/app-Blct-SN-.js"></script>
+    
+    <meta name="portfolio-roles" content="[&quot;UI\/UX Designer&quot;,&quot;Web Developer&quot;,&quot;Laravel Developer&quot;,&quot;Python &amp; AI Vision&quot;,&quot;Workflow Automation (n8n)&quot;]">
+    <meta name="portfolio-config" content="{&quot;chatbotEnabled&quot;:true,&quot;github&quot;:&quot;AlfathNH&quot;}">
+
     
     <script>
-        window.__portfolioRoles = ["UI\/UX Designer","Web Developer","Laravel Developer","Python \u0026 AI Vision","Workflow Automation (n8n)"];
-        window.__portfolioConfig = {
-            chatbotEnabled: true,
-            github: 'AlfathNH',
-        };
-
-        // Theme & Easter Egg Reset: Enforce Night/Cerah on refresh & clear P5
         (function() {
+            try {
+                const rolesMeta = document.querySelector('meta[name="portfolio-roles"]');
+                const configMeta = document.querySelector('meta[name="portfolio-config"]');
+                window.__portfolioRoles = rolesMeta ? JSON.parse(rolesMeta.getAttribute('content') || '[]') : [];
+                window.__portfolioConfig = configMeta ? JSON.parse(configMeta.getAttribute('content') || '{}') : { chatbotEnabled: true, github: '' };
+            } catch (e) {
+                window.__portfolioRoles = [];
+                window.__portfolioConfig = { chatbotEnabled: true, github: '' };
+            }
+
+            // Theme & Easter Egg Reset: Enforce Night/Cerah on refresh & clear P5
             try {
                 localStorage.removeItem('p5_theme_active');
                 localStorage.removeItem('p5_discovered');
