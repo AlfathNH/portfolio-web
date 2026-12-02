@@ -2,6 +2,7 @@ import { StrictMode, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
 
 import { AboutSection, type AboutProps } from "@/components/AboutSection"
+import { ChatbotWidget, type ChatbotProps } from "@/components/ChatbotWidget"
 import { ContactSection, type ContactProps } from "@/components/ContactSection"
 import { FooterSection, type FooterProps } from "@/components/FooterSection"
 import { HeroSection, type HeroProps } from "@/components/HeroSection"
@@ -64,5 +65,10 @@ export function mountPortfolioSections(): void {
   const footerProps = parseJsonProps<FooterProps>("portfolio-footer-props")
   if (footerProps) {
     mountIsland("footer-root", <FooterSection {...footerProps} />)
+  }
+
+  const chatbotProps = parseJsonProps<ChatbotProps>("portfolio-chatbot-props")
+  if (chatbotProps) {
+    mountIsland("chatbot-root", <ChatbotWidget {...chatbotProps} />)
   }
 }

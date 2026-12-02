@@ -1169,24 +1169,28 @@ body.p5-theme [class*="tag-"] {
 
 /* ── Chatbot Widget ── */
 body.p5-theme [x-show*="chatbot"] > div,
-body.p5-theme .fixed.bottom-6.right-6 > div[x-show] {
+body.p5-theme .fixed.bottom-6.right-6 > div[x-show],
+body.p5-theme #chatbot-panel {
     background: #0d0d0d !important;
     border: 3px solid #ffffff !important;
     box-shadow: 8px 8px 0px #e60012, 12px 12px 0px #000000 !important;
     border-radius: 0 !important;
 }
-body.p5-theme .bg-gradient-to-r.from-primary-600 {
+body.p5-theme .bg-gradient-to-r.from-primary-600,
+body.p5-theme #chatbot-header {
     background: #e60012 !important;
     border-bottom: 3px solid #000000 !important;
 }
-body.p5-theme .chat-bubble-user {
+body.p5-theme .chat-bubble-user,
+body.p5-theme #chatbot-panel [data-slot="bubble"][data-align="end"] [data-slot="bubble-content"] {
     background: #e60012 !important;
     color: #ffffff !important;
     border: 2px solid #000000 !important;
     box-shadow: 3px 3px 0px #000000 !important;
     border-radius: 0 !important;
 }
-body.p5-theme .chat-bubble-ai {
+body.p5-theme .chat-bubble-ai,
+body.p5-theme #chatbot-panel [data-slot="bubble"][data-align="start"] [data-slot="bubble-content"] {
     background: #141414 !important;
     color: #ffffff !important;
     border: 2px solid #ffffff !important;
